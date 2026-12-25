@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оптимизация логистических цепочек</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./optimizer.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="kicker">Проект по математическим методам анализа данных</p>
+      <h1>Оптимизация логистических цепочек</h1>
+      <p>Распределение объёма поставки между маршрутами генетическим алгоритмом.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="scenario-heading">
+      <h2 id="scenario-heading">Сценарий поставки</h2>
+      <form id="scenario">
+        <div class="inputs">
+          <label>Покупатель<select id="customer" required></select></label>
+          <label>Товар<select id="product" required disabled></select></label>
+          <label>Объём, ед.<input id="quantity" type="number" min="1" max="2147483647" step="1" list="volumes" required disabled></label>
+          <datalist id="volumes"></datalist>
+        </div>
+        <details>
+          <summary>Настройки генетического алгоритма</summary>
+          <div class="inputs settings">
+            <label>Seed<input name="seed" type="number" min="0" max="2147483647" value="42" required></label>
+            <label>Популяция<input name="population" type="number" min="3" max="300" value="50" required></label>
+            <label>Максимум поколений<input name="generations" type="number" min="1" max="1000" value="100" required></label>
+            <label>Порог остановки<input name="patience" type="number" min="1" max="1000" value="20" required></label>
+            <label>Скрещивание<input name="crossover" type="number" min="0" max="1" step="any" value="0.8" required></label>
+            <label>Мутация<input name="mutation" type="number" min="0" max="1" step="any" value="0.2" required></label>
+          </div>
+        </details>
+        <button id="submit" class="primary" type="submit">Выполнить расчёт</button>
+        <span id="status" role="status"></span>
+      </form>
+    </section>
+    <section id="results" class="panel" aria-labelledby="result-heading" hidden>
+      <div class="result-header">
+        <div><h2 id="result-heading">Результат расчёта</h2><p id="route-count" class="muted"></p></div>
+        <button id="download" type="button">Скачать CSV</button>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <h3>Лучшие затраты по поколениям</h3>
+      <svg id="chart" viewBox="0 0 760 220" role="img"></svg>
+      <div class="result-header route-heading">
+        <h3>Маршруты и затраты</h3>
+        <label class="checkbox"><input id="active-only" type="checkbox" checked> Только маршруты итогового плана</label>
+      </div>
+      <div class="table-wrap" tabindex="0">
+        <table><thead><tr>
+          <th>Поставщик</th><th>Склад</th><th>Перевозчик</th><th>Было, ед.</th><th>Стало, ед.</th>
+          <th>Закупка</th><th>Хранение</th><th>Доставка</th>
+        </tr></thead><tbody id="route-rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
